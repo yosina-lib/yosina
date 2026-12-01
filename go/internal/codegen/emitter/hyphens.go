@@ -10,8 +10,8 @@ import (
 	"text/template"
 
 	"github.com/alecthomas/mph"
-	yosina "github.com/yosina-lib/yosina/go"
-	"github.com/yosina-lib/yosina/go/internal/codegen/data"
+	yosina "github.com/yosina-lib/yosina/go/v3"
+	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
 )
 
 // Templates for hyphens transliterator
@@ -24,7 +24,7 @@ import (
 
 	"github.com/alecthomas/mph"
 
-	yosina "github.com/yosina-lib/yosina/go"
+	yosina "github.com/yosina-lib/yosina/go/v3"
 )
 
 //go:embed data.bin

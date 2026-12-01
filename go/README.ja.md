@@ -15,7 +15,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/yosina-lib/yosina/go"
+    "github.com/yosina-lib/yosina/go/v3"
 )
 
 func main() {
@@ -81,7 +81,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/yosina-lib/yosina/go"
+    "github.com/yosina-lib/yosina/go/v3"
 )
 
 func main() {
@@ -121,7 +121,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/yosina-lib/yosina/go"
+    "github.com/yosina-lib/yosina/go/v3"
 )
 
 func main() {
@@ -162,7 +162,7 @@ func main() {
 ## インストール
 
 ```bash
-go get github.com/yosina-lib/yosina/go
+go get github.com/yosina-lib/yosina/go/v3
 ```
 
 ## 利用可能なトランスリテレータ

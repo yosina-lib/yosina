@@ -3,8 +3,8 @@ package hira_kata
 import (
 	"sync"
 
-	yosina "github.com/yosina-lib/yosina/go"
-	"github.com/yosina-lib/yosina/go/transliterators/internal"
+	yosina "github.com/yosina-lib/yosina/go/v3"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/internal"
 )
 
 // Mode represents the conversion direction

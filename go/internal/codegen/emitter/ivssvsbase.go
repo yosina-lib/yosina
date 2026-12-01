@@ -10,7 +10,7 @@ import (
 	"text/template"
 
 	"github.com/alecthomas/mph"
-	"github.com/yosina-lib/yosina/go/internal/codegen/data"
+	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
 )
 
 // Templates for IVS/SVS base transliterator
@@ -24,7 +24,7 @@ import (
 
 	"github.com/alecthomas/mph"
 
-	yosina "github.com/yosina-lib/yosina/go"
+	yosina "github.com/yosina-lib/yosina/go/v3"
 )
 
 //go:embed data.bin

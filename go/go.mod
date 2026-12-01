@@ -1,4 +1,4 @@
-module github.com/yosina-lib/yosina/go
+module github.com/yosina-lib/yosina/go/v3
 
 go 1.22
 

@@ -9,7 +9,7 @@
 | Rust | [crates.io ![yosina](https://img.shields.io/crates/v/yosina)](https://crates.io/crates/yosina) | `cargo add yosina` |
 | Java | [Maven Central ![yosina.io/yosina](https://img.shields.io/maven-central/v/io.yosina/yosina)](https://central.sonatype.com/artifact/io.yosina/yosina) | See [Quick Start](#java) |
 | Ruby | [RubyGems ![yosina](https://img.shields.io/gem/v/yosina)](https://rubygems.org/gems/yosina) | `gem install yosina` |
-| Go | [Go Packages ![yosina](https://img.shields.io/badge/pkg.go.dev-reference-007d9c)](https://pkg.go.dev/github.com/yosina-lib/yosina/go) | `go get github.com/yosina-lib/yosina/go` ![github.com/yosina-lib/yosina/go](https://img.shields.io/badge/go.dev-reference-007d9c) |
+| Go | [Go Packages ![yosina](https://img.shields.io/badge/pkg.go.dev-reference-007d9c)](https://pkg.go.dev/github.com/yosina-lib/yosina/go/v3) | `go get github.com/yosina-lib/yosina/go/v3` ![github.com/yosina-lib/yosina/go/v3](https://img.shields.io/badge/go.dev-reference-007d9c) |
 | PHP | [Packagist ![yosina-lib/yosina](https://img.shields.io/packagist/v/yosina-lib/yosina)](https://packagist.org/packages/yosina-lib/yosina) | `composer require yosina-lib/yosina` |
 | C# (.NET) | [NuGet Gallery ![Yosina](https://img.shields.io/nuget/v/Yosina)](https://www.nuget.org/packages/Yosina) | `dotnet add package Yosina` |
 | Dart | [pub.dev ![yosina](https://img.shields.io/pub/v/yosina.svg)](https://pub.dev/packages/yosina) | `dart pub add yosina` |
@@ -169,7 +169,7 @@ puts result
 ### Go
 
 ```bash
-go get github.com/yosina-lib/yosina/go
+go get github.com/yosina-lib/yosina/go/v3
 ```
 
 ```go
@@ -178,7 +178,7 @@ package main
 import (
     "fmt"
     "log"
-    "github.com/yosina-lib/yosina/go"
+    "github.com/yosina-lib/yosina/go/v3"
 )
 
 func main() {

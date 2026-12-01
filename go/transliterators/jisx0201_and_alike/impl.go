@@ -3,8 +3,8 @@ package jisx0201_and_alike
 import (
 	"sync"
 
-	yosina "github.com/yosina-lib/yosina/go"
-	"github.com/yosina-lib/yosina/go/transliterators/internal"
+	yosina "github.com/yosina-lib/yosina/go/v3"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/internal"
 )
 
 var jisx0201GLTable = map[rune]rune{

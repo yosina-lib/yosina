@@ -5,11 +5,11 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/yosina-lib/yosina/go/transliterators/hira_kata_composition"
-	"github.com/yosina-lib/yosina/go/transliterators/hyphens"
-	"github.com/yosina-lib/yosina/go/transliterators/ivs_svs_base"
-	"github.com/yosina-lib/yosina/go/transliterators/jisx0201_and_alike"
-	"github.com/yosina-lib/yosina/go/transliterators/prolonged_sound_marks"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/hira_kata_composition"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/hyphens"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/ivs_svs_base"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/jisx0201_and_alike"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/prolonged_sound_marks"
 )
 
 func TestDefaultRecipeValues(t *testing.T) {
