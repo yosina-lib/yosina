@@ -8,7 +8,6 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/alecthomas/mph"
 	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
 )
 
@@ -197,7 +196,7 @@ func (em *Emitter) GenerateCircledOrSquaredTransliterator(name string, mappings 
 
 func generateCircledOrSquaredBinaryData(mappings map[data.UCodepoint]data.CircledOrSquaredRecord) ([]byte, error) {
 	// Build the perfect hash table using the mph.Builder pattern
-	b := mph.Builder()
+	b := newMPHBuilder()
 
 	for char, record := range mappings {
 		// Create key (8 bytes for UCodepoint tuple)

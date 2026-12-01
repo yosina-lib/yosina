@@ -9,7 +9,6 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/alecthomas/mph"
 	yosina "github.com/yosina-lib/yosina/go/v3"
 	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
 )
@@ -193,7 +192,7 @@ func (em *Emitter) GenerateHyphensTransliterator(name string, records []data.Hyp
 	}
 
 	// Build the minimal perfect hash for the data
-	b := mph.Builder()
+	b := newMPHBuilder()
 	for _, record := range records {
 		var bb [88]byte
 		binary.LittleEndian.PutUint32(bb[:4], uint32(record.Code))
