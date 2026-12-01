@@ -1,7 +1,7 @@
 package japanese_iteration_marks
 
 import (
-	yosina "github.com/yosina-lib/yosina/go"
+	yosina "github.com/yosina-lib/yosina/go/v3"
 )
 
 // Iteration mark characters

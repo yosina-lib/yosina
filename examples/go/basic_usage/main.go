@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/yosina-lib/yosina/go/recipe"
+	"github.com/yosina-lib/yosina/go/v3/recipe"
 )
 
 func main() {
@@ -18,7 +18,7 @@ func main() {
 	r := recipe.NewTransliterationRecipe()
 	r.KanjiOldNew = true
 	r.ReplaceSpaces = true
-	r.ReplaceSuspiciousHyphensToProlongedSoundMarks = true
+	r.ReplaceSuspiciousHyphensToProlongedSoundMarks = recipe.Yes
 	r.ReplaceCircledOrSquaredCharacters = recipe.Yes
 	r.ReplaceCombinedCharacters = true
 	r.ReplaceJapaneseIterationMarks = true // Expand iteration marks
@@ -73,7 +73,7 @@ func main() {
 	fmt.Println("\n--- Hiragana to Katakana Conversion ---")
 	// Create a separate recipe for just hiragana to katakana conversion
 	hiraKataRecipe := recipe.NewTransliterationRecipe()
-	hiraKataRecipe.HiraKata = "hira-to-kata" // Convert hiragana to katakana
+	hiraKataRecipe.HiraKata = recipe.HiraToKata // Convert hiragana to katakana
 
 	hiraKataTransliterator, err := recipe.MakeTransliterator(hiraKataRecipe)
 	if err != nil {
@@ -94,7 +94,7 @@ func main() {
 	// Also demonstrate katakana to hiragana conversion
 	fmt.Println("\n--- Katakana to Hiragana Conversion ---")
 	kataHiraRecipe := recipe.NewTransliterationRecipe()
-	kataHiraRecipe.HiraKata = "kata-to-hira" // Convert katakana to hiragana
+	kataHiraRecipe.HiraKata = recipe.KataToHira // Convert katakana to hiragana
 
 	kataHiraTransliterator, err := recipe.MakeTransliterator(kataHiraRecipe)
 	if err != nil {

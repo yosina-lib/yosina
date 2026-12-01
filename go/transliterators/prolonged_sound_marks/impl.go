@@ -1,7 +1,7 @@
 package prolonged_sound_marks
 
 import (
-	yosina "github.com/yosina-lib/yosina/go"
+	yosina "github.com/yosina-lib/yosina/go/v3"
 )
 
 type charType int

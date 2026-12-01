@@ -8,7 +8,7 @@ import (
 
 	"github.com/alecthomas/mph"
 
-	yosina "github.com/yosina-lib/yosina/go"
+	yosina "github.com/yosina-lib/yosina/go/v3"
 )
 
 //go:embed data.bin

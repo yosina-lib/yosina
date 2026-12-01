@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/yosina-lib/yosina/go/recipe"
+	"github.com/yosina-lib/yosina/go/v3/recipe"
 )
 
 func main() {
@@ -19,7 +19,7 @@ func main() {
 	// Enable various transformations
 	r.ReplaceSpaces = true
 	r.KanjiOldNew = true
-	r.ReplaceSuspiciousHyphensToProlongedSoundMarks = true
+	r.ReplaceSuspiciousHyphensToProlongedSoundMarks = recipe.Yes
 	r.ReplaceCircledOrSquaredCharacters = recipe.Yes
 	r.ReplaceCombinedCharacters = true
 	r.ToFullwidth = recipe.Yes

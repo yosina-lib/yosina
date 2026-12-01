@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/yosina-lib/yosina/go/internal/codegen/data"
-	"github.com/yosina-lib/yosina/go/internal/codegen/emitter"
+	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
+	"github.com/yosina-lib/yosina/go/v3/internal/codegen/emitter"
 )
 
 type DatasetSourceDefs struct {

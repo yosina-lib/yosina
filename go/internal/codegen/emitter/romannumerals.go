@@ -1,7 +1,7 @@
 package emitter
 
 import (
-	"github.com/yosina-lib/yosina/go/internal/codegen/data"
+	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
 )
 
 // GenerateRomanNumeralsTransliterator generates a roman numerals transliterator

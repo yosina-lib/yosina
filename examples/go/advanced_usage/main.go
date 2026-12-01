@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"strings"
 
-	yosina "github.com/yosina-lib/yosina/go"
-	"github.com/yosina-lib/yosina/go/recipe"
-	"github.com/yosina-lib/yosina/go/transliterators/combined"
-	"github.com/yosina-lib/yosina/go/transliterators/kanji_old_new"
-	"github.com/yosina-lib/yosina/go/transliterators/spaces"
+	yosina "github.com/yosina-lib/yosina/go/v3"
+	"github.com/yosina-lib/yosina/go/v3/recipe"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/combined"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/kanji_old_new"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/spaces"
 )
 
 // Helper function to apply a transliterator function to a string

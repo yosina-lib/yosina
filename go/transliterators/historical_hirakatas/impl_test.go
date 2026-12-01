@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	yosina "github.com/yosina-lib/yosina/go"
+	yosina "github.com/yosina-lib/yosina/go/v3"
 )
 
 func transliterate(input string, opts Options) string {

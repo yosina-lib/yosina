@@ -1,8 +1,8 @@
 package hira_kata_composition
 
 import (
-	yosina "github.com/yosina-lib/yosina/go"
-	"github.com/yosina-lib/yosina/go/transliterators/internal"
+	yosina "github.com/yosina-lib/yosina/go/v3"
+	"github.com/yosina-lib/yosina/go/v3/transliterators/internal"
 )
 
 // generateVoicedCharacters generates voiced character mappings from the table

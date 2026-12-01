@@ -1,7 +1,7 @@
 package historical_hirakatas
 
 import (
-	yosina "github.com/yosina-lib/yosina/go"
+	yosina "github.com/yosina-lib/yosina/go/v3"
 )
 
 // ConversionMode represents the conversion strategy for historical kana
