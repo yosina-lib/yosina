@@ -203,7 +203,30 @@ func TestToFullwidthConfiguration(t *testing.T) {
 	options, ok := config.Options.(*jisx0201_and_alike.Options)
 	require.True(t, ok, "Options should be of correct type")
 	assert.False(t, options.FullwidthToHalfwidth)
+	assert.True(t, options.CombineVoicedSoundMarks)
 	assert.False(t, options.U005cAsYenSign.IsTrue())
+}
+
+func TestToFullwidthCombinesVoicedSoundMarks(t *testing.T) {
+	recipe := NewTransliterationRecipe()
+	recipe.ToFullwidth = Yes
+
+	transliterator, err := MakeTransliterator(recipe)
+	require.NoError(t, err)
+
+	assert.Equal(t, "テストモジレツ", transliterator("ﾃｽﾄﾓｼﾞﾚﾂ"))
+	assert.Equal(t, "パピプペポ", transliterator("ﾊﾟﾋﾟﾌﾟﾍﾟﾎﾟ"))
+}
+
+func TestKanjiOldNewTransliteration(t *testing.T) {
+	recipe := NewTransliterationRecipe()
+	recipe.KanjiOldNew = true
+
+	transliterator, err := MakeTransliterator(recipe)
+	require.NoError(t, err)
+
+	assert.Equal(t, "旧字体", transliterator("舊字體"))
+	assert.Equal(t, "旧字体の変換", transliterator("舊字體の變換"))
 }
 
 func TestToFullwidthWithYenSignConfiguration(t *testing.T) {

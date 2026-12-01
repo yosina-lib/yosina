@@ -83,29 +83,29 @@ func TestKanjiOldNewWithIVS(t *testing.T) {
 		expected string
 	}{
 		{
-			name:     "kanji with IVS selector preserved",
+			name:     "old form with IVS converted to new form",
 			input:    "檜\U000E0100",
-			expected: "檜\U000E0100",
+			expected: "桧\U000E0100",
 		},
 		{
-			name:     "kanji with different IVS selector preserved",
+			name:     "IVS variant normalized to the standard IVS",
 			input:    "辻\U000E0101",
-			expected: "辻\U000E0101",
+			expected: "辻\U000E0100",
 		},
 		{
-			name:     "mixed content with IVS preserved",
+			name:     "mixed content with IVS converted",
 			input:    "Hello 檜\U000E0100 World",
-			expected: "Hello 檜\U000E0100 World",
+			expected: "Hello 桧\U000E0100 World",
 		},
 		{
-			name:     "multiple kanji with IVS preserved",
-			input:    "檜\U000E0100辻\U000E0101",
-			expected: "檜\U000E0100辻\U000E0101",
+			name:     "multiple kanji with IVS converted",
+			input:    "舊\U000E0100字\U000E0100體\U000E0100",
+			expected: "旧\U000E0100字\U000E0100体\U000E0100",
 		},
 		{
-			name:     "sentence with IVS kanji preserved",
+			name:     "sentence with IVS kanji converted",
 			input:    "檜\U000E0100の木は美しい",
-			expected: "檜\U000E0100の木は美しい",
+			expected: "桧\U000E0100の木は美しい",
 		},
 	}
 

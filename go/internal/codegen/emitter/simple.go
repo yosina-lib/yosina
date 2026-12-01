@@ -129,19 +129,51 @@ func (em *Emitter) GenerateSimpleTransliterator(name string, data map[data.UCode
 	}, nil
 }
 
+// GenerateKanjiOldNewTransliterator generates the kanji-old-new transliterator.
+// Its mappings are keyed by (base, variation selector) pairs, since every entry
+// in the source data is an IVS/SVS sequence, so it must not be narrowed down to
+// single codepoints.
 func (em *Emitter) GenerateKanjiOldNewTransliterator(name string, mappings map[data.UCodepointTuple]data.UCodepointTuple) ([]Artifact, error) {
-	// Convert UCodepointTuple mappings to UCodepoint mappings for simple transliterator
-	// This assumes that most kanji old-new mappings are single codepoint to single codepoint
-	simpleData := make(map[data.UCodepoint]data.UCodepoint)
-
-	for from, to := range mappings {
-		// Handle the common case where both from and to are single codepoints
-		if from[1] == data.InvalidValue && to[1] == data.InvalidValue {
-			simpleData[from[0]] = to[0]
-		}
-		// For multi-codepoint sequences, we could extend the simple transliterator
-		// or create a more complex one. For now, skip these cases.
+	tmpl, err := template.New("simple").Parse(simpleTransliteratorTemplate)
+	if err != nil {
+		return nil, err
 	}
 
-	return em.GenerateSimpleTransliterator(name, simpleData)
+	var buf strings.Builder
+	err = tmpl.Execute(&buf, map[string]interface{}{
+		"Name": name,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	b := mph.Builder()
+	for from, to := range mappings {
+		var kv [16]byte
+		binary.LittleEndian.PutUint32(kv[0:4], uint32(from[0]))
+		binary.LittleEndian.PutUint32(kv[4:8], uint32(from[1]))
+		binary.LittleEndian.PutUint32(kv[8:12], uint32(to[0]))
+		binary.LittleEndian.PutUint32(kv[12:16], uint32(to[1]))
+		b.Add(kv[0:8], kv[8:16])
+	}
+	formatted, err := format.Source([]byte(buf.String()))
+	if err != nil {
+		return nil, fmt.Errorf("failed to format generated code: %w", err)
+	}
+	d, err := b.Build()
+	if err != nil {
+		return nil, fmt.Errorf("failed to build mph: %w", err)
+	}
+	var bb bytes.Buffer
+	d.Write(&bb)
+	return []Artifact{
+		{
+			Filename: path.Join(name, "impl.go"),
+			Content:  formatted,
+		},
+		{
+			Filename: path.Join(name, "data.bin"),
+			Content:  bb.Bytes(),
+		},
+	}, nil
 }

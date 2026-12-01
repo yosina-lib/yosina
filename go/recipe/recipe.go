@@ -505,10 +505,11 @@ func (r *TransliterationRecipe) applyToFullwidth(ctx *transliteratorConfigListBu
 		ctx.insertTail(TransliteratorConfig{
 			Name: "jisx0201-and-alike",
 			Options: &jisx0201_and_alike.Options{
-				FullwidthToHalfwidth: false,
-				ConvertGL:            true,
-				ConvertGR:            true,
-				U005cAsYenSign:       jisx0201_and_alike.TernaryOf(u005cAsYenSign),
+				FullwidthToHalfwidth:    false,
+				ConvertGL:               true,
+				ConvertGR:               true,
+				CombineVoicedSoundMarks: true,
+				U005cAsYenSign:          jisx0201_and_alike.TernaryOf(u005cAsYenSign),
 			},
 		}, false)
 	}
