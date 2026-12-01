@@ -9,7 +9,6 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/alecthomas/mph"
 	yosina "github.com/yosina-lib/yosina/go/v3"
 	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
 )
@@ -98,7 +97,7 @@ func (em *Emitter) GenerateSimpleTransliterator(name string, data map[data.UCode
 		return nil, err
 	}
 
-	b := mph.Builder()
+	b := newMPHBuilder()
 	for k, v := range data {
 		var buf [12]byte
 		binary.LittleEndian.PutUint32(buf[0:4], uint32(k))
@@ -147,7 +146,7 @@ func (em *Emitter) GenerateKanjiOldNewTransliterator(name string, mappings map[d
 		return nil, err
 	}
 
-	b := mph.Builder()
+	b := newMPHBuilder()
 	for from, to := range mappings {
 		var kv [16]byte
 		binary.LittleEndian.PutUint32(kv[0:4], uint32(from[0]))

@@ -9,7 +9,6 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/alecthomas/mph"
 	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
 )
 
@@ -265,10 +264,10 @@ func Transliterate(i yosina.CharIterator, opts ...Options) yosina.CharIterator {
 
 func (em *Emitter) GenerateIvsSvsBaseTransliterator(name string, records []data.IvsSvsBaseRecord) ([]Artifact, error) {
 	// Build the minimal perfect hash for the data
-	b := []*mph.CHDBuilder{
-		mph.Builder(),
-		mph.Builder(),
-		mph.Builder(),
+	b := []*deterministicMPHBuilder{
+		newMPHBuilder(),
+		newMPHBuilder(),
+		newMPHBuilder(),
 	}
 	a0 := make(map[[8]byte]bool)
 	a1 := make(map[[4]byte]bool)

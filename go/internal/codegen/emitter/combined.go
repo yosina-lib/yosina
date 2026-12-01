@@ -8,7 +8,6 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/alecthomas/mph"
 	"github.com/yosina-lib/yosina/go/v3/internal/codegen/data"
 )
 
@@ -159,7 +158,7 @@ func (em *Emitter) GenerateCombinedTransliterator(name string, mappings map[data
 
 func generateCombinedBinaryData(mappings map[data.UCodepoint][]string) ([]byte, error) {
 	// Build the perfect hash table using the mph.Builder pattern
-	b := mph.Builder()
+	b := newMPHBuilder()
 
 	for char, charList := range mappings {
 		// Create key (8 bytes for UCodepoint tuple)

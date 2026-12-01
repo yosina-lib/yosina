@@ -18,9 +18,9 @@ var offsets = [3]int{
 
 	0,
 
-	606564,
+	606532,
 
-	1106134,
+	1105974,
 }
 
 var mappings [3]*mph.CHD
