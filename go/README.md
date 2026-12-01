@@ -15,100 +15,67 @@ import (
     "fmt"
     "log"
 
-    "github.com/yosina-lib/yosina/go/v3"
+    "github.com/yosina-lib/yosina/go/v3/recipe"
 )
 
 func main() {
     // Create a transliterator using a recipe
-    recipe := &yosina.TransliterationRecipe{
-        ReplaceSpaces: true,
-        KanjiOldNew: true,
-        ReplaceCircledOrSquaredCharacters: true,
-        ReplaceCombinedCharacters: true,
-        HiraKata: "hira-to-kata",  // Convert hiragana to katakana
-        ReplaceJapaneseIterationMarks: true,  // Expand iteration marks
-        ToFullwidth: &yosina.ToFullwidthOptions{
-            Enabled: true,
-        },
-    }
+    r := recipe.NewTransliterationRecipe()
+    r.ReplaceSpaces = true
+    r.KanjiOldNew = true
+    r.ReplaceCircledOrSquaredCharacters = recipe.Yes
+    r.ReplaceCombinedCharacters = true
+    r.HiraKata = recipe.HiraToKata          // Convert hiragana to katakana
+    r.ReplaceJapaneseIterationMarks = true  // Expand iteration marks
+    r.ToFullwidth = recipe.Yes
 
-    transliterator, err := yosina.MakeTransliterator(recipe)
+    transliterator, err := recipe.MakeTransliterator(r)
     if err != nil {
         log.Fatal(err)
     }
 
     // Use it to transliterate text with various special characters
     input := "①②③　ⒶⒷⒸ　㍿㍑㌠㋿" // circled numbers, letters, ideographic space, combined characters
-    result, err := transliterator(input)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(result) // "（１）（２）（３）　（Ａ）（Ｂ）（Ｃ）　株式会社リットルサンチーム令和"
+    fmt.Println(transliterator(input)) // "（１）（２）（３）　（Ａ）（Ｂ）（Ｃ）　株式会社リットルサンチーム令和"
 
     // Convert old kanji to new
-    oldKanji := "舊字體"
-    result, err = transliterator(oldKanji)
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(result) // "旧字体"
+    fmt.Println(transliterator("舊字體")) // "旧字体"
 
     // Convert half-width katakana to full-width
-    halfWidth := "ﾃｽﾄﾓｼﾞﾚﾂ"
-    result, err = transliterator(halfWidth)
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(result) // "テストモジレツ"
+    fmt.Println(transliterator("ﾃｽﾄﾓｼﾞﾚﾂ")) // "テストモジレツ"
 
     // Demonstrate hiragana to katakana conversion with iteration marks
-    mixedText := "学問のすゝめ"
-    result, err = transliterator(mixedText)
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(result) // "学問ノススメ"
+    fmt.Println(transliterator("学問のすゝめ")) // "学問ノススメ"
 }
 ```
 
-### Advanced Usage with Configs
+### Chaining Transliterators
+
+Each transliterator package exposes a `Transliterate` function that takes a `yosina.CharIterator` and returns a new one, so they can be chained directly.
 
 ```go
 package main
 
 import (
     "fmt"
-    "log"
 
-    "github.com/yosina-lib/yosina/go/v3"
+    yosina "github.com/yosina-lib/yosina/go/v3"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/hira_kata"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/japanese_iteration_marks"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/radicals"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/spaces"
 )
 
 func main() {
-    // Create transliterator with specific configurations
-    configs := []*yosina.TransliteratorConfig{
-        yosina.NewTransliteratorConfig("spaces", nil),
-        yosina.NewTransliteratorConfig("kanji-old-new", nil),
-        yosina.NewTransliteratorConfig("radicals", nil),
-        yosina.NewTransliteratorConfig("hira-kata", map[string]interface{}{
-            "mode": "kata-to-hira",  // Convert katakana to hiragana
-        }),
-        yosina.NewTransliteratorConfig("japanese-iteration-marks", nil),  // Expand iteration marks like 々, ゝゞ, ヽヾ
-    }
+    input := "カタカナでの時々の佐々木さん"
 
-    transliterator, err := yosina.MakeTransliterator(configs)
-    if err != nil {
-        log.Fatal(err)
-    }
+    var iter yosina.CharIterator = yosina.NewCharIteratorFromSlice(yosina.BuildCharArray(input))
+    iter = spaces.Transliterate(iter)
+    iter = radicals.Transliterate(iter)
+    iter = hira_kata.Transliterate(iter, hira_kata.Options{Mode: hira_kata.KataToHira})     // Convert katakana to hiragana
+    iter = japanese_iteration_marks.Transliterate(iter, japanese_iteration_marks.Options{}) // Expand iteration marks like 々, ゝゞ, ヽヾ
 
-    // Example with various transformations including the new ones
-    inputText := "カタカナでの時々の佐々木さん"
-    result, err := transliterator(inputText)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(result) // "かたかなでの時時の佐佐木さん"
+    fmt.Println(yosina.StringFromChars(iter)) // "かたかなでの時時の佐佐木さん"
 }
 ```
 
@@ -119,43 +86,25 @@ package main
 
 import (
     "fmt"
-    "log"
 
-    "github.com/yosina-lib/yosina/go/v3"
+    yosina "github.com/yosina-lib/yosina/go/v3"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/circled_or_squared"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/combined"
 )
 
 func main() {
-    // Create a circled-or-squared transliterator
-    circledFactory := &yosina.CircledOrSquaredTransliteratorFactory{}
-    circledTransliterator, err := circledFactory.NewTransliterator()
-    if err != nil {
-        log.Fatal(err)
-    }
+    // Apply the circled-or-squared transliterator
+    chars := yosina.BuildCharArray("①②③ⒶⒷⒸ")
+    result := circled_or_squared.Transliterate(
+        yosina.NewCharIteratorFromSlice(chars),
+        circled_or_squared.Options{},
+    )
+    fmt.Println(yosina.StringFromChars(result)) // "(1)(2)(3)(A)(B)(C)"
 
-    pool := yosina.NewCharPool()
-    chars := pool.BuildCharArray("①②③ⒶⒷⒸ")
-
-    result, err := circledTransliterator.Transliterate(pool, chars)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(yosina.FromChars(result)) // "123ABC"
-
-    // Create a combined transliterator
-    combinedFactory := &yosina.CombinedTransliteratorFactory{}
-    combinedTransliterator, err := combinedFactory.NewTransliterator()
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    chars2 := pool.BuildCharArray("㍿㍑㌠㋿") // combined characters
-    result2, err := combinedTransliterator.Transliterate(pool, chars2)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(yosina.FromChars(result2)) // "株式会社リットルサンチーム令和"
+    // Apply the combined transliterator
+    chars = yosina.BuildCharArray("㍿㍑㌠㋿") // combined characters
+    result = combined.Transliterate(yosina.NewCharIteratorFromSlice(chars))
+    fmt.Println(yosina.StringFromChars(result)) // "株式会社リットルサンチーム令和"
 }
 ```
 

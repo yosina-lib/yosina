@@ -15,147 +15,96 @@ import (
     "fmt"
     "log"
 
-    "github.com/yosina-lib/yosina/go/v3"
+    "github.com/yosina-lib/yosina/go/v3/recipe"
 )
 
 func main() {
     // レシピを使用してトランスリテレータを作成
-    recipe := &yosina.TransliterationRecipe{
-        ReplaceSpaces: true,
-        KanjiOldNew: true,
-        ReplaceCircledOrSquaredCharacters: true,
-        ReplaceCombinedCharacters: true,
-        HiraKata: "hira-to-kata",  // ひらがなをカタカナに変換
-        ReplaceJapaneseIterationMarks: true,  // 繰り返し記号を展開
-        ToFullwidth: &yosina.ToFullwidthOptions{
-            Enabled: true,
-        },
-    }
+    r := recipe.NewTransliterationRecipe()
+    r.ReplaceSpaces = true
+    r.KanjiOldNew = true
+    r.ReplaceCircledOrSquaredCharacters = recipe.Yes
+    r.ReplaceCombinedCharacters = true
+    r.HiraKata = recipe.HiraToKata          // ひらがなをカタカナに変換
+    r.ReplaceJapaneseIterationMarks = true  // 繰り返し記号を展開
+    r.ToFullwidth = recipe.Yes
 
-    transliterator, err := yosina.MakeTransliterator(recipe)
+    transliterator, err := recipe.MakeTransliterator(r)
     if err != nil {
         log.Fatal(err)
     }
 
-    // 様々な特殊文字でテキストを翻字
-    input := "①②③　ⒶⒷⒸ　㍿㍑㌠㋿" // 丸囲み数字、文字、表意文字空白、結合文字
-    result, err := transliterator(input)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(result) // "（１）（２）（３）　（Ａ）（Ｂ）（Ｃ）　株式会社リットルサンチーム令和"
+    // さまざまな特殊文字を含むテキストを翻字
+    input := "①②③　ⒶⒷⒸ　㍿㍑㌠㋿" // 丸数字、丸英字、全角スペース、組文字
+    fmt.Println(transliterator(input)) // "（１）（２）（３）　（Ａ）（Ｂ）（Ｃ）　株式会社リットルサンチーム令和"
 
     // 旧字体を新字体に変換
-    oldKanji := "舊字體"
-    result, err = transliterator(oldKanji)
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(result) // "旧字体"
+    fmt.Println(transliterator("舊字體")) // "旧字体"
 
     // 半角カタカナを全角に変換
-    halfWidth := "ﾃｽﾄﾓｼﾞﾚﾂ"
-    result, err = transliterator(halfWidth)
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(result) // "テストモジレツ"
+    fmt.Println(transliterator("ﾃｽﾄﾓｼﾞﾚﾂ")) // "テストモジレツ"
 
-    // ひらがなからカタカナへの変換と繰り返し記号のデモ
-    mixedText := "学問のすゝめ"
-    result, err = transliterator(mixedText)
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(result) // "学問ノススメ"
+    // 繰り返し記号を含むひらがなからカタカナへの変換
+    fmt.Println(transliterator("学問のすゝめ")) // "学問ノススメ"
 }
 ```
 
-### 設定を使用した高度な使用方法
+### トランスリテレータの連結
+
+各トランスリテレータのパッケージは、`yosina.CharIterator` を受け取って新しい `yosina.CharIterator` を返す `Transliterate` 関数を提供しているため、そのまま連結できます。
 
 ```go
 package main
 
 import (
     "fmt"
-    "log"
 
-    "github.com/yosina-lib/yosina/go/v3"
+    yosina "github.com/yosina-lib/yosina/go/v3"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/hira_kata"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/japanese_iteration_marks"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/radicals"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/spaces"
 )
 
 func main() {
-    // 特定の設定でトランスリテレータを作成
-    configs := []*yosina.TransliteratorConfig{
-        yosina.NewTransliteratorConfig("spaces", nil),
-        yosina.NewTransliteratorConfig("kanji-old-new", nil),
-        yosina.NewTransliteratorConfig("radicals", nil),
-        yosina.NewTransliteratorConfig("hira-kata", map[string]interface{}{
-            "mode": "kata-to-hira",  // カタカナをひらがなに変換
-        }),
-        yosina.NewTransliteratorConfig("japanese-iteration-marks", nil),  // 々、ゝゞ、ヽヾなどの繰り返し記号を展開
-    }
+    input := "カタカナでの時々の佐々木さん"
 
-    transliterator, err := yosina.MakeTransliterator(configs)
-    if err != nil {
-        log.Fatal(err)
-    }
+    var iter yosina.CharIterator = yosina.NewCharIteratorFromSlice(yosina.BuildCharArray(input))
+    iter = spaces.Transliterate(iter)
+    iter = radicals.Transliterate(iter)
+    iter = hira_kata.Transliterate(iter, hira_kata.Options{Mode: hira_kata.KataToHira})     // カタカナをひらがなに変換
+    iter = japanese_iteration_marks.Transliterate(iter, japanese_iteration_marks.Options{}) // 々、ゝゞ、ヽヾなどの繰り返し記号を展開
 
-    // 新しい変換を含む様々な変換の例
-    inputText := "カタカナでの時々の佐々木さん"
-    result, err := transliterator(inputText)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(result) // "かたかなでの時時の佐佐木さん"
+    fmt.Println(yosina.StringFromChars(iter)) // "かたかなでの時時の佐佐木さん"
 }
 ```
 
-### 個別のトランスリテレータを使用
+### 個別のトランスリテレータの使用
 
 ```go
 package main
 
 import (
     "fmt"
-    "log"
 
-    "github.com/yosina-lib/yosina/go/v3"
+    yosina "github.com/yosina-lib/yosina/go/v3"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/circled_or_squared"
+    "github.com/yosina-lib/yosina/go/v3/transliterators/combined"
 )
 
 func main() {
-    // 丸囲み・角囲みトランスリテレータを作成
-    circledFactory := &yosina.CircledOrSquaredTransliteratorFactory{}
-    circledTransliterator, err := circledFactory.NewTransliterator()
-    if err != nil {
-        log.Fatal(err)
-    }
+    // circled-or-squared トランスリテレータを適用
+    chars := yosina.BuildCharArray("①②③ⒶⒷⒸ")
+    result := circled_or_squared.Transliterate(
+        yosina.NewCharIteratorFromSlice(chars),
+        circled_or_squared.Options{},
+    )
+    fmt.Println(yosina.StringFromChars(result)) // "(1)(2)(3)(A)(B)(C)"
 
-    pool := yosina.NewCharPool()
-    chars := pool.BuildCharArray("①②③ⒶⒷⒸ")
-
-    result, err := circledTransliterator.Transliterate(pool, chars)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(yosina.FromChars(result)) // "123ABC"
-
-    // 結合トランスリテレータを作成
-    combinedFactory := &yosina.CombinedTransliteratorFactory{}
-    combinedTransliterator, err := combinedFactory.NewTransliterator()
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    chars2 := pool.BuildCharArray("㍿㍑㌠㋿") // 結合文字
-    result2, err := combinedTransliterator.Transliterate(pool, chars2)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(yosina.FromChars(result2)) // "株式会社リットルサンチーム令和"
+    // combined トランスリテレータを適用
+    chars = yosina.BuildCharArray("㍿㍑㌠㋿") // 組文字
+    result = combined.Transliterate(yosina.NewCharIteratorFromSlice(chars))
+    fmt.Println(yosina.StringFromChars(result)) // "株式会社リットルサンチーム令和"
 }
 ```
 
