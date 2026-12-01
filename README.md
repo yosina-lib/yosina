@@ -178,26 +178,21 @@ package main
 import (
     "fmt"
     "log"
-    "github.com/yosina-lib/yosina/go/v3"
+
+    "github.com/yosina-lib/yosina/go/v3/recipe"
 )
 
 func main() {
-    recipe := &yosina.TransliterationRecipe{
-        ReplaceSpaces: true,
-        KanjiOldNew: true,
-    }
-    
-    transliterator, err := yosina.MakeTransliterator(recipe)
+    r := recipe.NewTransliterationRecipe()
+    r.ReplaceSpaces = true
+    r.KanjiOldNew = true
+
+    transliterator, err := recipe.MakeTransliterator(r)
     if err != nil {
         log.Fatal(err)
     }
-    
-    result, err := transliterator("some japanese text")
-    if err != nil {
-        log.Fatal(err)
-    }
-    
-    fmt.Println(result)
+
+    fmt.Println(transliterator("some japanese text"))
 }
 ```
 
