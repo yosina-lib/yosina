@@ -135,6 +135,11 @@ def load_hyphens_data(filepath)
       hyphens_record[:jisx0208_90_windows] = record['jisx0208-1978-windows'].map { |cp| unicode_to_char(cp) }.join
     end
 
+    # Map JIS X 0208 verbatim field (a single code point, not an array)
+    if record['jisx0208-verbatim'] && !record['jisx0208-verbatim'].empty?
+      hyphens_record[:jisx0208_verbatim] = unicode_to_char(record['jisx0208-verbatim'])
+    end
+
     records << hyphens_record
   end
 
