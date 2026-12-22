@@ -152,7 +152,7 @@ const mappings: Mappings = {
     jisx0201: "~",
     jisx0208_90: "\uFFE3",
     jisx0208_90_windows: "\uFFE3",
-    jisx0208_verbatim: "\u203D",
+    jisx0208_verbatim: "\u203E",
   },
   "\u2043": {
     ascii: "-",

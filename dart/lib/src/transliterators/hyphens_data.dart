@@ -119,7 +119,7 @@ const hyphensData = <String, Map<String, String?>>{
     'jisx0201': '~',
     'jisx0208_90': '\u{ffe3}',
     'jisx0208_90_windows': '\u{ffe3}',
-    'jisx0208_verbatim': '\u{203d}',
+    'jisx0208_verbatim': '\u{203e}',
   },
   '\u{2043}': {
     'ascii': '-',

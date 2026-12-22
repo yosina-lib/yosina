@@ -34,7 +34,7 @@ HYPHENS_MAPPINGS = {
     '‖': HyphensRecord(jisx0208_90='‖', jisx0208_90_windows='∥', jisx0208_verbatim='‖'),
     '′': HyphensRecord(ascii="'", jisx0201="'", jisx0208_90='′', jisx0208_90_windows='′', jisx0208_verbatim='′'),
     '″': HyphensRecord(ascii='"', jisx0201='"', jisx0208_90='″', jisx0208_90_windows='″', jisx0208_verbatim='″'),
-    '‾': HyphensRecord(jisx0201='~', jisx0208_90='￣', jisx0208_90_windows='￣', jisx0208_verbatim='‽'),
+    '‾': HyphensRecord(jisx0201='~', jisx0208_90='￣', jisx0208_90_windows='￣', jisx0208_verbatim='‾'),
     '⁃': HyphensRecord(ascii='-', jisx0201='-', jisx0208_90='‐', jisx0208_90_windows='‐'),
     '⁓': HyphensRecord(ascii='~', jisx0201='~', jisx0208_90='〜', jisx0208_90_windows='〜'),
     '−': HyphensRecord(ascii='-', jisx0201='-', jisx0208_90='−', jisx0208_90_windows='－', jisx0208_verbatim='−'),
