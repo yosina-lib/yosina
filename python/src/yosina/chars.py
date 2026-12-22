@@ -15,7 +15,9 @@ class Char:
     c: str
     """The character string"""
     offset: int
-    """The offset position in the original text"""
+    """The position of this character in the string it is part of, counted in code points
+    (Python's native str index unit). For characters emitted by a transliterator, this is the
+    position in that transliterator's output; follow ``source`` to reach the original text."""
     source: Char | None = None
     """Optional reference to the original character"""
 
