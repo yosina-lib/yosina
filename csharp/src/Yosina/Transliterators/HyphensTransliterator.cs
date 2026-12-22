@@ -199,7 +199,7 @@ public class HyphensTransliterator : ITransliterator
             [0x2016] = new[] { 0x2016 },
             [0x2032] = new[] { 0x2032 },
             [0x2033] = new[] { 0x2033 },
-            [0x203E] = new[] { 0x203D },
+            [0x203E] = new[] { 0x203E },
             [0x2212] = new[] { 0x2212 },
             [0x2225] = new[] { 0x2225 },
             [0x2500] = new[] { 0x2500 },

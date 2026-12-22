@@ -217,7 +217,7 @@ public class HyphensTransliterator implements Transliterator {
                         new CodePointTuple[] {CodePointTuple.of(0x007E)},
                         new CodePointTuple[] {CodePointTuple.of(0xFFE3)},
                         new CodePointTuple[] {CodePointTuple.of(0xFFE3)},
-                        CodePointTuple.of(0x203D)));
+                        CodePointTuple.of(0x203E)));
         mappings_.put(
                 CodePointTuple.of(0x2043),
                 new HyphensRecord(
