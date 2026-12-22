@@ -41,7 +41,7 @@ module Yosina
                 if replacement && replacement != char.c
                   replacement.each_char do |c|
                     y << Char.new(c: c, offset: offset, source: char)
-                    offset += replacement.length
+                    offset += c.length
                   end
                 else
                   y << Char.new(c: char.c, offset: offset, source: char)

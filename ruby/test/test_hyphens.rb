@@ -94,6 +94,18 @@ class TestHyphens < Minitest::Test
     end
   end
 
+  def test_offsets_with_multi_character_replacements
+    # U+2E3A (TWO-EM DASH) and U+2E3B (THREE-EM DASH) are replaced with
+    # multiple characters; each output character must advance the offset by one
+    transliterator = Yosina::Transliterators::Hyphens.call({ precedence: ['ascii'] })
+
+    chars = Yosina::Chars.build_char_array("a⸺b⸻c")
+    result = transliterator.call(chars).to_a.reject { |c| c.c.empty? }
+
+    assert_equal 'a--b---c', result.map(&:c).join
+    assert_equal (0..7).to_a, result.map(&:offset)
+  end
+
   def test_no_mapping_available
     # Test character that has no mapping for given precedence
     transliterator = Yosina::Transliterators::Hyphens.call({ precedence: ['ascii'] })
