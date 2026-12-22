@@ -346,13 +346,14 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     
-    - name: Set up Swift
-      uses: swift-actions/setup-swift@v2
-      with:
-        swift-version: '6.1'
-        
+    # Use the Swift toolchain bundled with the runner's Xcode rather than
+    # installing one: a separately installed toolchain breaks whenever the
+    # runner's macOS SDK is built with a newer Swift than the pinned version.
+    - name: Show Swift version
+      run: swift --version
+
     - name: Check formatting
-      run: swift-format lint --recursive Sources Tests
+      run: swift format lint --recursive Sources Tests
       continue-on-error: true
       
     - name: Build
