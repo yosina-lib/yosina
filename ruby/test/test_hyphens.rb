@@ -124,4 +124,23 @@ class TestHyphens < Minitest::Test
     # This will fail because Ruby implementation is stub
     assert_equal expected, result, "Should handle mixed content with multiple hyphen types"
   end
+
+  def test_jisx0208_verbatim_precedence
+    # jisx0208_verbatim keeps characters that exist in JIS X 0208 as-is, and
+    # falls back to the next precedence for characters without a verbatim mapping
+    transliterator = Yosina::Transliterators::Hyphens.call({
+                                                             precedence: ['jisx0208_verbatim', 'jisx0208_90_windows']
+                                                           })
+
+    test_cases = [
+      ["—", "—"], # em dash -> em dash (jisx0208_90_windows would give U+2015)
+      ["‾", "‾"], # overline -> overline (jisx0208_90_windows would give U+FFE3)
+      ["‑", "‐"]  # non-breaking hyphen has no verbatim mapping -> falls back to U+2010
+    ]
+
+    test_cases.each do |input, expected|
+      result = transliterator.call(Yosina::Chars.build_char_array(input)).to_s
+      assert_equal expected, result, "Failed for U+#{input.ord.to_s(16).upcase}"
+    end
+  end
 end
