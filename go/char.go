@@ -13,7 +13,10 @@ const (
 type Char struct {
 	// C is the character string (may be multiple Unicode code points).
 	C [2]rune
-	// Offset is the byte offset in the original string.
+	// Offset is the position of this character in the string it is part of,
+	// counted in bytes of its UTF-8 encoding (Go's native string index unit).
+	// For characters emitted by a transliterator, this is the position in that
+	// transliterator's output; follow Source to reach the original text.
 	Offset int
 	// Source is the original character this was derived from (for tracking transformations).
 	Source *Char
