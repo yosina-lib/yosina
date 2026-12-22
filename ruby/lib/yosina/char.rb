@@ -8,7 +8,9 @@ module Yosina
     # Initialize a new character
     #
     # @param c [String] The character string
-    # @param offset [Integer] The offset position in the original text
+    # @param offset [Integer] The position of this character in the string it is part of, counted in
+    #   characters (Ruby's native String index unit). For characters emitted by a transliterator,
+    #   this is the position in that transliterator's output; follow +source+ to reach the original text.
     # @param source [Char, nil] Optional reference to the original character
     # rubocop:disable Naming/MethodParameterName
     def initialize(c:, offset:, source: nil)
