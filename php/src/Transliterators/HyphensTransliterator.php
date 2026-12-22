@@ -136,7 +136,7 @@ class HyphensTransliterator implements TransliteratorInterface
             'jisx0201' => "~",
             'jisx0208_90' => "\u{FFE3}",
             'jisx0208_90_windows' => "\u{FFE3}",
-            'jisx0208_verbatim' => "\u{203D}",
+            'jisx0208_verbatim' => "\u{203E}",
         ],
         "\u{2043}" => [
             'ascii' => "-",
